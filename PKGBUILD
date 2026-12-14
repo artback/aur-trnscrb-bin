@@ -32,8 +32,9 @@ package() {
 
     # Swift runtime and ctranslate2 libs. The binaries carry a RUNPATH
     # pointing at the build image's layout; the ld.so cache entry below is
-    # what resolves them on a normal system.
-    install -Dm644 trnscrb-linux-x86_64/swift/* -t "$pkgdir/usr/lib/trnscrb/swift"
+    # what resolves them on a normal system. Only the top-level .so files:
+    # the .swiftmodule/x86_64 subdirectories are compiler artifacts.
+    install -Dm644 trnscrb-linux-x86_64/swift/*.so* -t "$pkgdir/usr/lib/trnscrb/swift"
     install -Dm644 trnscrb-linux-x86_64/ct2/* -t "$pkgdir/usr/lib/trnscrb/ct2"
     printf '/usr/lib/trnscrb/swift\n/usr/lib/trnscrb/ct2\n' \
         > "$pkgdir/etc/ld.so.conf.d/trnscrb.conf"
