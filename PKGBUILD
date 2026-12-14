@@ -7,7 +7,7 @@
 # install path uses, so what the AUR ships is what was built and tested.
 
 pkgname=trnscrb-bin
-pkgver=0.9.16
+pkgver=0.9.17
 pkgrel=1
 pkgdesc="Transcription and dictation: Swift CLI, session daemon and GTK shell"
 arch=(x86_64)
@@ -20,7 +20,7 @@ optdepends=(
 source=("url::https://github.com/artback/trnscrb/releases/download/v${pkgver}/trnscrb-linux-x86_64.tar.gz"
         "trnscrb-daemon.service"
         "trnscrb-shell.service")
-sha256sums=("3e99124ccd2464355bb94fbf010e9ed049b657eda2309a0e481f5f7cc053f5f1"
+sha256sums=("1aea0b0d27a3055d2979c0657d6b358c9a6962d9602816e09e6b29ebf49e083e"
             "326d5790b6d96fd152734f4b9d4c8bc87d4ca0cb7ee62a515e0c07e0d69f73e1"
             "c446bcbd6a368f2124a438dcc570826fe0b5db629be163d4bd4cb3f7c2a7d7e4")
 
