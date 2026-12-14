@@ -17,8 +17,12 @@ depends=(gtk4 pipewire)
 optdepends=(
     "gtk4-layer-shell: HUD pill as a layer-shell surface on Wayland"
 )
-source=("url::https://github.com/artback/trnscrb/releases/download/v${pkgver}/trnscrb-linux-x86_64.tar.gz")
-sha256sums=("3e99124ccd2464355bb94fbf010e9ed049b657eda2309a0e481f5f7cc053f5f1")
+source=("url::https://github.com/artback/trnscrb/releases/download/v${pkgver}/trnscrb-linux-x86_64.tar.gz"
+        "trnscrb-daemon.service"
+        "trnscrb-shell.service")
+sha256sums=("3e99124ccd2464355bb94fbf010e9ed049b657eda2309a0e481f5f7cc053f5f1"
+            "326d5790b6d96fd152734f4b9d4c8bc87d4ca0cb7ee62a515e0c07e0d69f73e1"
+            "c446bcbd6a368f2124a438dcc570826fe0b5db629be163d4bd4cb3f7c2a7d7e4")
 
 package() {
     # Binaries.
