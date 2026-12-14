@@ -18,7 +18,7 @@ optdepends=(
     "gtk4-layer-shell: HUD pill as a layer-shell surface on Wayland"
 )
 source=("url::https://github.com/artback/trnscrb/releases/download/v${pkgver}/trnscrb-linux-x86_64.tar.gz")
-sha256sums=("PENDING_RELEASE")
+sha256sums=("3e99124ccd2464355bb94fbf010e9ed049b657eda2309a0e481f5f7cc053f5f1")
 
 package() {
     # Binaries.
