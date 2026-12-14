@@ -7,7 +7,7 @@
 # install path uses, so what the AUR ships is what was built and tested.
 
 pkgname=trnscrb-bin
-pkgver=0.9.15
+pkgver=0.9.16
 pkgrel=1
 pkgdesc="Transcription and dictation: Swift CLI, session daemon and GTK shell"
 arch=(x86_64)
