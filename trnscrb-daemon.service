@@ -1,0 +1,13 @@
+[Unit]
+Description=trnscrb session daemon
+After=pipewire.service
+
+[Service]
+Environment=TRNSCRB_CT2_REAL=1
+Environment=TRNSCRB_CT2_LIB_DIR=/usr/lib/trnscrb/ct2
+ExecStart=/usr/bin/trnscrb-daemon
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

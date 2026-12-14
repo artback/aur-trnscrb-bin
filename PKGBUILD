@@ -1,0 +1,52 @@
+# Maintainer: artback <artback@users.noreply.github.com>
+#
+# trnscrb is a prebuilt Linux bundle: the Swift CLI, the session daemon,
+# and the GTK shell, plus the Swift runtime and ctranslate2 libraries the
+# binaries link against. The bundle is produced by the trnscrb release
+# workflow from deploy/Dockerfile.gui — the same image the standalone
+# install path uses, so what the AUR ships is what was built and tested.
+
+pkgname=trnscrb-bin
+pkgver=0.9.15
+pkgrel=1
+pkgdesc="Transcription and dictation: Swift CLI, session daemon and GTK shell"
+arch=(x86_64)
+url="https://github.com/artback/trnscrb"
+license=(MIT)
+depends=(gtk4 pipewire)
+optdepends=(
+    "gtk4-layer-shell: HUD pill as a layer-shell surface on Wayland"
+)
+source=("url::https://github.com/artback/trnscrb/releases/download/v${pkgver}/trnscrb-linux-x86_64.tar.gz")
+sha256sums=("PENDING_RELEASE")
+
+package() {
+    # Binaries.
+    install -Dm755 trnscrb-linux-x86_64/bin/trnscrb -t "$pkgdir/usr/bin"
+    install -Dm755 trnscrb-linux-x86_64/bin/trnscrb-daemon -t "$pkgdir/usr/bin"
+    install -Dm755 trnscrb-linux-x86_64/bin/trnscrb-shell -t "$pkgdir/usr/bin"
+
+    # Swift runtime and ctranslate2 libs. The binaries carry a RUNPATH
+    # pointing at the build image's layout; the ld.so cache entry below is
+    # what resolves them on a normal system.
+    install -Dm644 trnscrb-linux-x86_64/swift/* -t "$pkgdir/usr/lib/trnscrb/swift"
+    install -Dm644 trnscrb-linux-x86_64/ct2/* -t "$pkgdir/usr/lib/trnscrb/ct2"
+    printf '/usr/lib/trnscrb/swift\n/usr/lib/trnscrb/ct2\n' \
+        > "$pkgdir/etc/ld.so.conf.d/trnscrb.conf"
+
+    # Spec fallback (the daemon also writes one into XDG_CONFIG_HOME at
+    # startup when missing).
+    install -Dm644 trnscrb-linux-x86_64/share/ui-spec.json \
+        -t "$pkgdir/usr/local/share/trnscrb"
+
+    install -Dm644 trnscrb-daemon.service -t "$pkgdir/usr/lib/systemd/user"
+    install -Dm644 trnscrb-shell.service -t "$pkgdir/usr/lib/systemd/user"
+}
+
+post_install() {
+    ldconfig
+}
+
+post_upgrade() {
+    ldconfig
+}
